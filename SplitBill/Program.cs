@@ -100,10 +100,12 @@ else
     
     // Distribute remaining amount based on fractional parts
     int totalRoundedElectricity = roundedElectricity.Values.Sum();
-    int remainingElectricity = (int)Math.Round(electricityBill) - totalRoundedElectricity;
+    int targetElectricityTotal = (int)Math.Round(electricityBill);
+    int remainingElectricity = targetElectricityTotal - totalRoundedElectricity;
     
     int totalRoundedWater = roundedWater.Values.Sum();
-    int remainingWater = (int)Math.Round(waterBill) - totalRoundedWater;
+    int targetWaterTotal = (int)Math.Round(waterBill);
+    int remainingWater = targetWaterTotal - totalRoundedWater;
     
     // Sort by fractional part (descending) and add 1 to those with highest fractions
     var electricityFractions = people
@@ -142,9 +144,9 @@ else
     
     // Display verification totals
     Console.WriteLine("\n--- Verification ---");
-    Console.WriteLine($"Total Electricity: {roundedElectricity.Values.Sum():N0} (Original: {Math.Round(electricityBill):N0})");
-    Console.WriteLine($"Total Water: {roundedWater.Values.Sum():N0} (Original: {Math.Round(waterBill):N0})");
-    Console.WriteLine($"Grand Total: {(roundedElectricity.Values.Sum() + roundedWater.Values.Sum()):N0} (Original: {Math.Round(electricityBill + waterBill):N0})");
+    Console.WriteLine($"Total Electricity: {roundedElectricity.Values.Sum():N0} (Original: {electricityBill:F2})");
+    Console.WriteLine($"Total Water: {roundedWater.Values.Sum():N0} (Original: {waterBill:F2})");
+    Console.WriteLine($"Grand Total: {(roundedElectricity.Values.Sum() + roundedWater.Values.Sum()):N0} (Original: {(electricityBill + waterBill):F2})");
 }
 
 Console.WriteLine("\nPress any key to exit...");
